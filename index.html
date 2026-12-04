@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f5">
+  <meta name="description" content="Petualangan Alya, media pembelajaran interaktif untuk belajar adab baik.">
+  <title>Petualangan Alya</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="topbar">
+      <a class="brand" href="#" id="brandHome">
+        <span class="brand-mark">A</span>
+        <span>PETUALANGAN ALYA</span>
+      </a>
+
+      <div class="top-progress">
+        <div class="top-progress-label">
+          <span id="episodeTitle">Dunia Adab Baik</span>
+          <small id="episodeProgressText">Siap memulai petualangan?</small>
+        </div>
+        <div class="progress-track">
+          <div id="episodeProgressBar"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- BERANDA -->
+    <section id="homeScreen" class="home-screen">
+      <div class="home-copy">
+        <span class="eyebrow">✦ MEDIA PEMBELAJARAN INTERAKTIF ✦</span>
+        <h1>Petualangan<br><span>Alya!</span></h1>
+
+        <p class="home-description">
+          Hai, teman-teman! Yuk, ikuti petualangan Alya dan belajar
+          menjadi anak yang sopan, baik hati, dan peduli lingkungan.
+        </p>
+
+        <div class="home-settings">
+          <div class="setting-heading">
+            <label for="musicDuration">Durasi musik beranda</label>
+            <output id="musicDurationValue">3 menit</output>
+          </div>
+          <input id="musicDuration" type="range" min="1" max="10" value="3">
+
+          <div class="setting-heading">
+            <label for="musicVolume">Volume musik</label>
+            <output id="musicVolumeValue">35%</output>
+          </div>
+          <input id="musicVolume" type="range" min="0" max="100" value="35">
+
+          <button type="button" id="homeMusicButton" class="music-button">
+            ♫ Putar Musik
+          </button>
+          <p id="musicStatus" class="setting-status">Musik belum diputar</p>
+        </div>
+      </div>
+
+      <div class="home-panel">
+        <div class="panel-heading">
+          <div>
+            <span class="panel-kicker">PETUALANGAN 01 — 04</span>
+            <h2>Pilih Misi Belajarmu!</h2>
+            <p>Ada empat misi seru yang menunggumu.</p>
+          </div>
+          <div class="panel-star">✦</div>
+        </div>
+
+        <div class="material-list">
+          <button class="material-choice active" data-episode="1">
+            <span class="material-number">01</span>
+            <span class="material-text">
+              <strong>Adab terhadap Orang Tua</strong>
+              <small>Belajar menyayangi keluarga</small>
+            </span>
+            <span class="material-arrow">›</span>
+          </button>
+
+          <button class="material-choice" data-episode="2">
+            <span class="material-number">02</span>
+            <span class="material-text">
+              <strong>Adab terhadap Guru</strong>
+              <small>Belajar menghormati guru</small>
+            </span>
+            <span class="material-arrow">›</span>
+          </button>
+
+          <button class="material-choice" data-episode="3">
+            <span class="material-number">03</span>
+            <span class="material-text">
+              <strong>Adab terhadap Teman</strong>
+              <small>Belajar saling membantu dan berbagi</small>
+            </span>
+            <span class="material-arrow">›</span>
+          </button>
+
+          <button class="material-choice" data-episode="4">
+            <span class="material-number">04</span>
+            <span class="material-text">
+              <strong>Adab terhadap Lingkungan</strong>
+              <small>Belajar menjaga kebersihan</small>
+            </span>
+            <span class="material-arrow">›</span>
+          </button>
+        </div>
+
+        <button type="button" id="homeStartButton" class="primary-button">
+          <span>Mulai Petualangan</span><span>→</span>
+        </button>
+
+        <button type="button" id="homeQuizButton" class="secondary-button">
+          ✦ Langsung Kerjakan Kuis
+        </button>
+      </div>
+    </section>
+
+    <!-- PENGANTAR VIDEO -->
+    <section id="sceneIntro" class="intro-screen" hidden>
+      <div class="intro-content">
+        <span class="eyebrow" id="sceneIntroNumber">PETUALANGAN ALYA</span>
+        <h1 id="sceneIntroTitle">Yuk, mulai belajar!</h1>
+        <p id="sceneIntroDescription"></p>
+
+        <button type="button" id="sceneIntroStart" class="primary-button">
+          Mulai Menonton →
+        </button>
+
+        <button type="button" id="introBackButton" class="text-button">
+          ← Kembali ke beranda
+        </button>
+      </div>
+    </section>
+
+    <!-- PEMUTAR VIDEO -->
+    <section id="storySection" class="story-screen" hidden>
+
+      <div class="story-toolbar">
+        <button type="button" id="backHomeButton" class="text-button">
+          ← Beranda
+        </button>
+        <span id="sceneCounter">Materi 1</span>
+      </div>
+
+      <div class="video-heading">
+        <span class="eyebrow">✦ SEDANG BELAJAR ✦</span>
+        <p id="sceneDescription">Perhatikan cerita dengan baik, ya!</p>
+      </div>
+
+      <div class="video-player">
+        <div class="video-frame" id="videoFrame">
+
+          <!-- LABEL MATERI DI DALAM VIDEO -->
+          <div id="sceneLabel" class="video-material-label">
+            ✦ ADAB 1 — MENGHORMATI ORANG TUA
+          </div>
+
+          <video id="sceneVideo" playsinline preload="metadata">
+            <source src="assets/video/adab-1.mp4" type="video/mp4">
+            Browser tidak mendukung pemutaran video.
+          </video>
+
+          <div id="videoNarration" class="video-narration" aria-live="polite">
+            Yuk, perhatikan cerita Alya!
+          </div>
+
+          <button
+            type="button"
+            id="fullscreenExitButton"
+            class="fullscreen-exit"
+            aria-label="Keluar dari layar penuh"
+          >
+            ✕ Keluar Layar Penuh
+          </button>
+        </div>
+
+        <div class="video-timeline">
+          <div class="timeline-labels">
+            <span id="currentTimeLabel">00:00</span>
+            <span id="durationLabel">00:00</span>
+          </div>
+
+          <input
+            id="videoSeek"
+            type="range"
+            min="0"
+            max="1000"
+            value="0"
+            step="1"
+            aria-label="Geser untuk memilih waktu video"
+          >
+        </div>
+
+        <div class="video-controls">
+          <button type="button" id="restartButton">↻ Ulangi</button>
+          <button type="button" id="pauseButton">Ⅱ Jeda</button>
+          <button type="button" id="fullscreenButton">⛶ Layar Penuh</button>
+        </div>
+      </div>
+
+      <aside id="moralPanel" class="moral-panel" hidden>
+        <span class="eyebrow">✦ PESAN KEBAIKAN ✦</span>
+        <h2 id="moralTitle">Pelajaran hari ini</h2>
+        <p id="moralMessage"></p>
+
+        <button type="button" id="moralContinueButton" class="primary-button">
+          Lanjutkan →
+        </button>
+      </aside>
+
+      <div class="story-footer">
+        <span>Belajar Adab, Membentuk Karakter</span>
+        <span id="storyMaterialStatus">Materi 1 dari 4</span>
+      </div>
+    </section>
+
+    <!-- HASIL MATERI -->
+    <section id="outroScreen" class="outro-screen" hidden>
+      <div class="outro-content">
+        <span class="eyebrow">✦ PETUALANGAN SELESAI ✦</span>
+        <h1 id="outroTitle">Hebat!</h1>
+        <p id="outroMessage"></p>
+
+        <button type="button" id="outroReplayButton" class="secondary-button">
+          ↻ Ulangi Materi
+        </button>
+
+        <button type="button" id="outroHomeButton" class="primary-button">
+          Kembali ke Beranda
+        </button>
+
+        <button type="button" id="outroQuizButton" class="primary-button">
+          ✦ Mulai Kuis →
+        </button>
+      </div>
+    </section>
+
+    <!-- KUIS -->
+    <section id="quizSection" class="quiz-screen" hidden>
+      <div class="quiz-card">
+
+        <div class="quiz-heading">
+          <span class="eyebrow">✦ TANTANGAN PETUALANGAN ALYA ✦</span>
+          <h1>Kuis Adab Baik!</h1>
+          <p>Yuk, kumpulkan poin dan buktikan kamu hebat!</p>
+        </div>
+
+        <div class="quiz-status">
+          <span id="quizQuestionNumber">Pertanyaan 1 dari 5</span>
+          <strong id="quizScore">0 Poin</strong>
+        </div>
+
+        <div class="quiz-progress-track">
+          <div id="quizProgress"></div>
+        </div>
+
+        <div id="quizContainer">
+          <div class="question-card">
+            <span class="question-label">PERTANYAAN</span>
+            <h2 id="quizQuestion"></h2>
+          </div>
+
+          <div id="quizOptions"></div>
+
+          <p id="quizFeedback" aria-live="polite"></p>
+
+          <button type="button" id="quizNext" class="primary-button" hidden>
+            Pertanyaan Berikutnya →
+          </button>
+        </div>
+
+        <div id="quizResult" hidden>
+          <span class="result-star">✦</span>
+          <h2>Petualangan Kuis Selesai!</h2>
+          <p id="resultMessage"></p>
+          <strong id="finalScore">0 / 100</strong>
+
+          <button type="button" id="retryQuiz" class="secondary-button">
+            ↻ Ulangi Kuis
+          </button>
+
+          <button type="button" id="nextEpisodeButton" class="primary-button">
+            Kembali ke Beranda
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      PETUALANGAN ALYA · BELAJAR ADAB BAIK SETIAP HARI
+    </footer>
+
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
